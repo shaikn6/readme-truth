@@ -146,6 +146,24 @@ def test_coverage_formats(tmp_path):
     empty = tmp_path / "empty"
     empty.write_text("nothing")
     assert read_coverage(str(empty)) is None
+    jacoco = tmp_path / "jacoco.xml"
+    jacoco.write_text('<report name="x"><counter type="LINE" missed="15" covered="85"/></report>')
+    assert read_coverage(str(jacoco)) is None
+    nan = tmp_path / "nan.xml"
+    nan.write_text('<coverage line-rate="nan"></coverage>')
+    assert read_coverage(str(nan)) is None
+
+
+def test_coverage_report_without_line_rate_checks_nothing(make_repo):
+    root = make_repo(
+        {
+            "README.md": "Coverage is 85%.\n",
+            "coverage.xml": '<report name="x"><counter type="LINE" missed="15" covered="85"/></report>',
+        },
+        git=True,
+    )
+    report = run(root, Options(select={"coverage"}))
+    assert checks(report, "coverage") == []
 
 
 def test_marker_deselection_and_suite_words(make_repo):

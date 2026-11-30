@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import math
 import re
 import xml.etree.ElementTree as ET
 from collections import Counter
@@ -310,7 +311,10 @@ def read_coverage(path: str) -> float | None:
         return None
     try:
         if text.lstrip().startswith("<"):
-            return float(ET.fromstring(text).get("line-rate", "nan")) * 100
+            # Only Cobertura carries line-rate; another XML format (JaCoCo, Clover) must read as
+            # unknown, not as nan, or --fix would write "nan%" into the README.
+            percent = float(ET.fromstring(text).get("line-rate", "nan")) * 100
+            return percent if math.isfinite(percent) else None
         if text.lstrip().startswith("{"):
             return float(json.loads(text)["totals"]["percent_covered"])
     except (ET.ParseError, KeyError, ValueError, json.JSONDecodeError):

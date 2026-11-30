@@ -15,3 +15,5 @@ First version.
   (see `eval/README.md`).
 - Fix: a test-count claim whose sentence names several test files is compared with the sum of those files,
   not with only one of them.
+- Fix: a coverage XML without `line-rate` (JaCoCo, Clover) is treated as unreadable instead of reading as `nan`,
+  which reported a false error and made `--fix` write `nan%` into the README.
