@@ -5,7 +5,7 @@
 [![CI](https://github.com/shaikn6/readme-truth/actions/workflows/ci.yml/badge.svg)](https://github.com/shaikn6/readme-truth/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 ![Python](https://img.shields.io/badge/python-3.11%2B-blue)
-![Tests](https://img.shields.io/badge/tests-60%20passing-brightgreen)
+![Tests](https://img.shields.io/badge/tests-61%20passing-brightgreen)
 
 <!-- readme-truth: ignore -->
 A README makes claims: "424 tests", "Python 3.11+", "run `make train`", "see `docs/setup.md`", "MIT licensed",
@@ -200,7 +200,7 @@ reported a correct lower bound.
 ```bash
 python3 -m venv .venv && . .venv/bin/activate
 pip install -r requirements-dev.txt -e .
-pytest --cov                      # 60 tests; CI fails below 90% coverage
+pytest --cov                      # 61 tests; CI fails below 90% coverage
 ruff check src tests eval && ruff format --check src tests eval
 readme-truth check . --docs --fail-on warning
 ```
